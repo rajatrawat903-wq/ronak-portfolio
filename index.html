@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HOME // YOUR NAME</title>
+<meta name="description" content="Bold, colorful, pixel-perfect portfolio of a UI/UX and graphic designer." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%2307070a'/><rect x='4' y='4' width='3' height='3' fill='%23ff8fc7'/><rect x='9' y='4' width='3' height='3' fill='%235ff2e0'/><rect x='4' y='9' width='3' height='3' fill='%23ffd85e'/><rect x='9' y='9' width='3' height='3' fill='%23b78bff'/></svg>" />
+</head>
+<body>
+
+<div id="tree" aria-hidden="true">
+  <canvas id="treeCanvas"></canvas>
+</div>
+<div id="tree--left" aria-hidden="true">
+  <canvas id="treeCanvas--left"></canvas>
+</div>
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a class="nav__logo" href="index.html"><span class="logo-dot"></span><span data-name>YOUR NAME</span></a>
+  <nav class="nav__links" aria-label="Main">
+    <a href="index.html">HOME</a>
+    <a href="about.html">ABOUT</a>
+    <a href="toolkit.html">TOOLKIT</a>
+    <a href="work.html">WORK</a>
+    <a href="anime.html">ANIME</a>
+    <a href="games.html">GAMES</a>
+    <a href="culture.html">CULTURE</a>
+    <a href="hobbies.html">HOBBIES</a>
+    <a href="library.html" class="nav__lib">LIBRARY</a>
+    <a href="contact.html" class="nav__cta">CONTACT</a>
+  </nav>
+</header>
+
+<main class="page-wrap">
+  <section class="hero" id="home">
+    <div class="hero__inner">
+      <p class="eyebrow reveal">◆ UI/UX + GRAPHIC DESIGNER</p>
+      <h1 class="hero__name reveal" data-name>YOUR NAME</h1>
+      <p class="hero__tag reveal">I make pixels behave. <span class="hl-pink">Mostly.</span></p>
+      <p class="hero__sub reveal">
+        Bold, colorful, slightly unhinged interfaces by day.
+        By night: anime, ranked games, and watering my
+        <span class="hl-cyan">pixel sakura tree</span>. <span class="hl-yellow">↓</span>
+      </p>
+      <div class="hero__cta reveal">
+        <a class="btn btn--pink" href="work.html">SEE MY WORK</a>
+        <a class="btn btn--ghost" href="contact.html">SAY HI</a>
+        <a class="edit-link" href="library.html?cat=profile">✎ EDIT MY INFO</a>
+      </div>
+    </div>
+
+    <div class="hero__art" aria-hidden="true">
+      <div class="pixel-face">
+        <div class="pf-eye pf-eye--l"></div>
+        <div class="pf-eye pf-eye--r"></div>
+        <div class="pf-mouth"></div>
+        <div class="pf-blush pf-blush--l"></div>
+        <div class="pf-blush pf-blush--r"></div>
+      </div>
+      <div class="float-chip chip-1">FIGMA</div>
+      <div class="float-chip chip-2">PIXEL ART</div>
+      <div class="float-chip chip-3">UI/UX</div>
+      <div class="float-chip chip-4">SAKURA.EXE</div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>© <span id="year">2026</span> <span data-name>YOUR NAME</span> — hand-coded, no page builders.</p>
+  <p class="muted">made with ☕ + pixels + a cherry blossom tree</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+<script src="render.js"></script>
+</body>
+</html>
