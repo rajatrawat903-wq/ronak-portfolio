@@ -312,7 +312,44 @@
     toast("RESET TO DEFAULTS ✓");
   });
 
+  /* ---------- owner gate ---------- */
+  function showGate() {
+    const layout = document.querySelector(".mgr__layout");
+    const tools = document.querySelector(".mgr__tools");
+    if (layout) layout.hidden = true;
+    if (tools) tools.hidden = true;
+    catTitle.textContent = "🔒 OWNER ONLY";
+    catCount.textContent = "This library is private";
+
+    const gate = document.createElement("div");
+    gate.className = "owner-gate";
+    gate.innerHTML = `
+      <div class="owner-gate__icon">🔒</div>
+      <h3>PRIVATE EDITOR</h3>
+      <p>Only the site owner can edit this portfolio. Enter your passcode to unlock.</p>
+      <form id="gateForm">
+        <input type="password" id="gatePass" placeholder="PASSCODE" autocomplete="off" />
+        <button type="submit" class="btn btn--pink">UNLOCK</button>
+        <span class="owner-gate__err" id="gateErr"></span>
+      </form>
+    `;
+    const main = document.querySelector(".mgr__main");
+    if (main) main.appendChild(gate);
+
+    const form = document.getElementById("gateForm");
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const pass = document.getElementById("gatePass").value;
+      if (window.unlockOwner(pass)) location.reload();
+      else document.getElementById("gateErr").textContent = "WRONG PASSCODE";
+    };
+  }
+
   /* ---------- boot ---------- */
+  if (!window.isOwner()) {
+    showGate();
+    return;
+  }
   const m = (window.location.search || "").match(/[?&]cat=([^&]+)/);
   const urlCat = m ? decodeURIComponent(m[1]) : null;
   if (urlCat && (urlCat === "profile" || SCHEMA[urlCat])) cat = urlCat;

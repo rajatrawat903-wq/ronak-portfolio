@@ -6,6 +6,28 @@
 
 const DATA_KEY = "sakura-portfolio-data-v1";
 
+/* ---- OWNER ACCESS (change your passcode here) ---- */
+const OWNER = {
+  passcode: "ronak2026",   // <-- your private passcode
+  key: "sakura-portfolio-owner",
+};
+
+window.isOwner = function () {
+  try { return localStorage.getItem(OWNER.key) === "1"; } catch (e) { return false; }
+};
+window.unlockOwner = function (pass) {
+  const value = pass !== undefined ? pass : prompt("Owner passcode:");
+  if (value === null || String(value).trim() !== OWNER.passcode) return false;
+  try { localStorage.setItem(OWNER.key, "1"); } catch (e) {}
+  document.body.classList.add("owner");
+  return true;
+};
+window.lockOwner = function () {
+  try { localStorage.removeItem(OWNER.key); } catch (e) {}
+  document.body.classList.remove("owner");
+};
+if (window.isOwner()) document.body.classList.add("owner");
+
 const DEFAULT_DATA = {
   profile: {
     name: "Ronak (james)",
